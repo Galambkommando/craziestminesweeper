@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "python3 -m http.server 5173 --bind 127.0.0.1"
+    "dev": "python3 -m http.server 5173 --bind 127.0.0.1",
+    "check": "node --check src/game.js && node --check src/portraits.js && node --check src/app.js",
+    "test": "node --test tests/*.test.js",
+    "verify": "npm run check && npm test"
   }
 }

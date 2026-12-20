@@ -4,12 +4,197 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#11101a" />
-    <title>AKNA! Overdrive</title>
+    <meta name="description" content="AKNA! Overdrive — an extraordinarily unreasonable Minesweeper game with original vector caricatures, power-ups, and hidden chaos." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <title>AKNA! Overdrive — Minesweeper, But Make It Unreasonable</title>
+    <script type="module" src="./src/app.js"></script>
   </head>
   <body>
-    <main>
-      <h1>AKNA! Overdrive</h1>
-      <p>The extraordinarily unreasonable Minesweeper experience is loading.</p>
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-bomb" viewBox="0 0 24 24"><path d="M14.5 5.5 16 4l1 1-1.5 1.5M17 3l1-1m-1 5h2M4 14a6 6 0 1 0 12 0 6 6 0 0 0-12 0Zm7-6 1-3 3-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m18 2 .5 1.5L20 4l-1.5.5L18 6l-.5-1.5L16 4l1.5-.5Z" fill="currentColor"/></symbol>
+      <symbol id="icon-flag" viewBox="0 0 24 24"><path d="M6 21V4m0 1c5-4 7 3 13-1v10c-6 4-8-3-13 1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8 12 2.5 2.5L16 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-scan" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5M10.5 7v7M7 10.5h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4Zm12-1c1 1 1 5 0 6m3-9c3 3 3 9 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-muted" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4Zm12 0 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9a2.6 2.6 0 0 1 5 1c0 2-2.5 2-2.5 4m0 3v.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 2 1.7 5.3L19 9l-5.3 1.7L12 16l-1.7-5.3L5 9l5.3-1.7Zm7 14 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8ZM5 14l.8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8Z" fill="currentColor"/></symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m10.5-3A8 8 0 0 0 5 6.5L4 9m1 6a8 8 0 0 0 14.5 2.5L20 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3m-3-3 3 3-3 3M4 17h3c2 0 3-1.5 4-3m2-4c1-2 2-3 4-3h3m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="icon-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0Zm0 2H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4m-3 1v4m-4 3h8m-6-3h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-orb orb-one" aria-hidden="true"></div>
+    <div class="ambient-orb orb-two" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="AKNA Overdrive home">
+        <span class="brand-mark"><svg><use href="#icon-bomb"></use></svg></span>
+        <span class="brand-type"><strong>AKNA!</strong><small>OVERDRIVE</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="edition-pill">BUDAPEST CHAOS EDITION</span>
+        <button id="disco-button" class="icon-button disco-button" type="button" aria-pressed="false" title="Toggle disco mode">
+          <svg><use href="#icon-sparkles"></use></svg><span>Disco</span>
+        </button>
+        <button id="sound-button" class="icon-button" type="button" aria-pressed="true" title="Toggle sound">
+          <svg><use href="#icon-sound"></use></svg><span>Sound</span>
+        </button>
+        <button id="help-button" class="icon-button" type="button" title="How to play">
+          <svg><use href="#icon-help"></use></svg><span>How to play</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow"><span></span> MINESWEEPER, BUT MAKE IT UNREASONABLE</p>
+          <h1 id="hero-title">CLEAR THE FIELD.<br /><em>KEEP YOUR COOL.</em></h1>
+        </div>
+        <p class="hero-copy">Classic logic. Zero chill. Pick a vector companion, arm a completely unnecessary shield, and tiptoe through a field of very avoidable explosions.</p>
+      </section>
+
+      <section class="game-layout" aria-label="Game controls and board">
+        <aside class="panel mission-panel">
+          <div class="panel-heading"><span>01</span> CHOOSE YOUR CHAOS</div>
+          <div id="character-list" class="character-list" aria-label="Choose a cosmetic vector companion"></div>
+          <div id="selected-character" class="selected-character" aria-live="polite"></div>
+
+          <div class="panel-heading level-heading"><span>02</span> SELECT DIFFICULTY</div>
+          <div id="level-list" class="level-list" aria-label="Choose a difficulty"></div>
+          <button id="new-game-button" class="primary-button" type="button">
+            <svg><use href="#icon-refresh"></use></svg>
+            <span>NEW GAME</span><kbd>R</kbd>
+          </button>
+        </aside>
+
+        <section class="panel board-panel" aria-label="Minesweeper game">
+          <div class="scorebar">
+            <div class="stat-block">
+              <span class="stat-label">MINES LEFT</span>
+              <strong id="mine-count" class="stat-value">00</strong>
+            </div>
+            <button id="face-button" class="face-button" type="button" aria-label="Start a new game" title="New game"></button>
+            <div class="stat-block stat-right">
+              <span class="stat-label">TIME</span>
+              <strong id="timer" class="stat-value">000</strong>
+            </div>
+          </div>
+          <div class="board-meta">
+            <strong id="level-name">Parliament Panic</strong>
+            <span id="progress-label">0% CLEARED</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+          <div id="scan-banner" class="scan-banner hidden">
+            <span><svg><use href="#icon-scan"></use></svg> SCAN MODE: PICK A HIDDEN CELL</span>
+            <button id="cancel-scan-button" type="button">Cancel</button>
+          </div>
+          <div id="board-viewport" class="board-viewport">
+            <div id="board" class="board" role="grid" aria-label="Minesweeper board"></div>
+          </div>
+          <div class="board-footer">
+            <span id="status-text" role="status" aria-live="polite">First click is always safe. Make it count.</span>
+            <span class="desktop-hint">RIGHT-CLICK / LONG-PRESS TO FLAG</span>
+          </div>
+        </section>
+
+        <aside class="panel tools-panel">
+          <div class="panel-heading"><span>03</span> FIELD KIT</div>
+          <button id="shield-button" class="tool-button" type="button">
+            <span class="tool-icon shield-icon"><svg><use href="#icon-shield"></use></svg></span>
+            <span class="tool-copy"><strong>VETO SHIELD</strong><small>Defuse one detonation</small></span>
+            <span id="shield-count" class="tool-count">1</span>
+          </button>
+          <button id="scan-button" class="tool-button" type="button" aria-pressed="false">
+            <span class="tool-icon scan-icon"><svg><use href="#icon-scan"></use></svg></span>
+            <span class="tool-copy"><strong>DEEP SCAN</strong><small>Count mines in a 5×5 zone</small></span>
+            <span id="scan-count" class="tool-count">2</span>
+          </button>
+
+          <div class="panel-heading feed-heading"><span>04</span> LIVE WIRE</div>
+          <ol id="event-feed" class="event-feed" aria-live="polite"></ol>
+          <div class="best-time">
+            <span><svg><use href="#icon-trophy"></use></svg> PERSONAL BEST</span>
+            <strong id="best-time">—</strong>
+          </div>
+        </aside>
+      </section>
+
+      <section class="lower-grid" aria-label="Instructions and random game">
+        <div class="panel quick-manual">
+          <div class="manual-item"><span class="manual-number">01</span><div><strong>REVEAL</strong><p>Left-click or tap. Numbers count mines in the eight neighboring cells.</p></div></div>
+          <div class="manual-item"><span class="manual-number">02</span><div><strong>FLAG</strong><p>Right-click, long-press, or press <kbd>F</kbd> to mark a suspected mine.</p></div></div>
+          <div class="manual-item"><span class="manual-number">03</span><div><strong>CHORD</strong><p>Click a revealed number when its neighboring flags match to open the rest.</p></div></div>
+        </div>
+        <div class="panic-card">
+          <div class="panic-copy"><p>DECISION FATIGUE?</p><h2>LET CHAOS<br />CHOOSE.</h2></div>
+          <button id="surprise-button" type="button"><svg><use href="#icon-shuffle"></use></svg><span>SURPRISE ME</span></button>
+          <span class="panic-sticker">100%<br />UNNECESSARY</span>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer">
+      <span>AKNA! OVERDRIVE © <span id="copyright-year"></span></span>
+      <span>Original vector caricatures • Fictional game satire • No real-world quotes or claims</span>
+      <button id="easter-hint" type="button">A certain slogan opens a secret door.</button>
+    </footer>
+
+    <dialog id="help-dialog" aria-labelledby="help-title">
+      <div class="dialog-inner">
+        <button class="dialog-close icon-button" type="button" data-close="help-dialog" aria-label="Close instructions"><svg><use href="#icon-close"></use></svg></button>
+        <p class="dialog-kicker">FIELD MANUAL / READ BEFORE DETONATION</p>
+        <h2 id="help-title">LOGIC, BUT LOUDER.</h2>
+        <div class="help-grid">
+          <div><strong>Reveal</strong><p>Click or tap a hidden cell. Your first click and its neighbors are always mine-free.</p></div>
+          <div><strong>Flag</strong><p>Right-click, long-press, or focus a cell and press <kbd>F</kbd>.</p></div>
+          <div><strong>Chord</strong><p>Click a revealed number with the correct number of adjacent flags to reveal its other neighbors.</p></div>
+          <div><strong>Keyboard</strong><p>Use arrow keys to move, <kbd>Enter</kbd> to reveal, <kbd>F</kbd> to flag, and <kbd>R</kbd> for a new game.</p></div>
+          <div><strong>Veto Shield</strong><p>Arm it before a risky click. The next mine is defused instead of ending the game.</p></div>
+          <div><strong>Deep Scan</strong><p>After your first move, activate a scan and choose a hidden cell to count mines in the surrounding 5×5 area.</p></div>
+        </div>
+        <p class="secret-hint">Psst… your keyboard also listens for Hungarian slogans.</p>
+        <button class="primary-button dialog-main-button" type="button" data-close="help-dialog">GOT IT. PROBABLY.</button>
+      </div>
+    </dialog>
+
+    <dialog id="result-dialog" aria-labelledby="result-title">
+      <div class="dialog-inner result-layout">
+        <button class="dialog-close icon-button" type="button" data-close="result-dialog" aria-label="Close result"><svg><use href="#icon-close"></use></svg></button>
+        <div id="result-portrait" class="result-portrait"></div>
+        <div class="result-copy">
+          <p id="result-kicker" class="dialog-kicker">FIELD REPORT</p>
+          <h2 id="result-title">KABOOM.</h2>
+          <p id="result-description"></p>
+          <div id="result-stats" class="result-stats"></div>
+          <div class="dialog-actions">
+            <button id="result-retry" class="primary-button" type="button">ONE MORE GAME</button>
+            <button id="result-share" class="secondary-button" type="button">SHARE RESULT</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="easter-dialog" class="easter-dialog" aria-labelledby="easter-title">
+      <div class="easter-layout">
+        <button class="dialog-close icon-button" type="button" data-close="easter-dialog" aria-label="Close easter egg"><svg><use href="#icon-close"></use></svg></button>
+        <div id="easter-portrait" class="easter-portrait"></div>
+        <div class="easter-copy">
+          <p class="dialog-kicker">SECRET PROTOCOL UNLOCKED</p>
+          <h2 id="easter-title">BŰNVADÁSZOK<br /><em>VAN!</em></h2>
+          <p><strong>Toroczkai László</strong> has entered the minefield. This is an original vector caricature and a fictional game easter egg.</p>
+          <span class="easter-stamp">RARE CHAOS<br />ACHIEVEMENT</span>
+          <button class="primary-button" type="button" data-close="easter-dialog">BACK TO THE CHAOS</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript><div class="noscript">AKNA! Overdrive needs JavaScript to generate the minefield.</div></noscript>
   </body>
 </html>
